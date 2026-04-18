@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صندوق الرسائل السري</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        #messages-section { display: none; }
+        .message-box { border: 1px solid #e0e0e0; padding: 15px; margin-bottom: 15px; border-radius: 8px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .message-box p { margin: 0 0 15px 0; line-height: 1.5; }
+        input[type="password"] { padding: 12px; width: 100%; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+        button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; transition: background-color 0.2s; }
+        .btn-login { background-color: #28a745; color: white; width: 100%; }
+        .btn-login:hover { background-color: #218838; }
+        .btn-delete { background-color: #dc3545; color: white; font-size: 0.9rem; padding: 6px 12px; }
+        .btn-delete:hover { background-color: #c82333; }
+        #error-msg { color: #dc3545; display: none; font-size: 0.9rem; margin-top: 10px; text-align: center; }
+        h3 { margin-top: 0; color: #333; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="login-section">
+        <h3>🔒 الوصول إلى الرسائل</h3>
+        <input type="password" id="password-input" placeholder="أدخل كلمة المرور...">
+        <button class="btn-login" onclick="checkPassword()">دخول</button>
+        <p id="error-msg">❌ كلمة المرور غير صحيحة!</p>
+    </div>
+
+    <div id="messages-section">
+        <h3>📩 رسائلك الخاصة</h3>
+        
+        <div id="msg-1" class="message-box">
+            <p>✨ هذه رسالة تجريبية، لا أحد يراها سواك.</p>
+            <button class="btn-delete" onclick="deleteMessage('msg-1')">🗑️ حذف الرسالة</button>
+        </div>
+
+        <div id="msg-2" class="message-box">
+            <p>🔐 رسالة ثانية للتجربة. يمكنك إضافة المزيد هنا.</p>
+            <button class="btn-delete" onclick="deleteMessage('msg-2')">🗑️ حذف الرسالة</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // دالة التحقق من كلمة المرور
+    function checkPassword() {
+        var pass = document.getElementById("password-input").value;
+        var errorMsg = document.getElementById("error-msg");
+        
+        if (pass === "mmlly579") {
+            document.getElementById("login-section").style.display = "none";
+            document.getElementById("messages-section").style.display = "block";
+            errorMsg.style.display = "none";
+        } else {
+            errorMsg.style.display = "block";
+        }
+    }
+
+    // دالة حذف الرسائل
+    function deleteMessage(elementId) {
+        var element = document.getElementById(elementId);
+        if (element) {
+            element.remove();
+        }
+    }
+
+    // إضافة خاصية الضغط على Enter في حقل كلمة المرور
+    document.getElementById("password-input").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            checkPassword();
+        }
+    });
+</script>
+
+</body>
+</html>
